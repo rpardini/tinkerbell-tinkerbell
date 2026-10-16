@@ -142,7 +142,7 @@ func TestTaskReconcileInsecureTLS(t *testing.T) {
 			cluster := newClientBuilder().WithObjects(task, secret).Build()
 
 			var got []bool
-			r := controller.NewTaskReconciler(cluster, recordInsecureTLS(&got))
+			r := controller.NewTaskReconciler(cluster, &events.FakeRecorder{}, recordInsecureTLS(&got))
 			_, _ = r.Reconcile(context.Background(), reconcile.Request{NamespacedName: types.NamespacedName{Namespace: task.Namespace, Name: task.Name}})
 
 			if len(got) != 1 || got[0] != insecureTLS {

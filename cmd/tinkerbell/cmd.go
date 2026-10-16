@@ -461,8 +461,10 @@ func executeWithOutput(ctx context.Context, cancel context.CancelFunc, args []st
 			return nil
 		})
 		s.Config.Backend = b.RenderedReader()
+		s.Config.EventRecorder = b.EventRecorder("smee")
 		h.Config.SetBackendFromFilterer(b.RenderedReader())
 		ts.Config.SetBackends(b)
+		ts.Config.EventRecorder = b.EventRecorder("tink-server")
 		tc.Config.Client = b.ClientConfig
 		tc.Config.ReferenceResolver = b
 		rc.Config.Client = b.ClientConfig

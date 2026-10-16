@@ -11,6 +11,7 @@ import (
 	"github.com/tinkerbell/tinkerbell/rufio/internal/controller"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/client-go/tools/events"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
@@ -54,7 +55,7 @@ func TestTaskReconcileReplacedTask(t *testing.T) {
 					return patchErr
 				},
 			})
-			reconciler := controller.NewTaskReconciler(cluster, newTestClient(tt.provider))
+			reconciler := controller.NewTaskReconciler(cluster, &events.FakeRecorder{}, newTestClient(tt.provider))
 
 			if _, err := reconciler.Reconcile(context.Background(), reconcile.Request{NamespacedName: key}); err == nil {
 				t.Fatal("expected the status patch on the replaced Task to fail")
