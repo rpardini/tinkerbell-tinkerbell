@@ -93,7 +93,7 @@ jobs:
         run: |
           # Preparation for the -crds Chart: copy the CRD files from crd/bases to helm/tinkerbell-crds/templates/
           mkdir -p helm/tinkerbell-crds/templates
-          cp -v crd/bases/v1alpha1/* helm/tinkerbell-crds/templates/
+          cp -v crd/bases/v1alpha1/*tinkerbell.org_*.yaml helm/tinkerbell-crds/templates/
 
           declare -a charts=()
           # find and add every dir under helm/ directory; use mapfile to remove helm/ prefix
